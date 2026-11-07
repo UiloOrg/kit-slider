@@ -1,0 +1,14 @@
+{
+  "meta.title": "Slider",
+  "meta.description": "Select a value along a continuous range.",
+  "props.modelValue": "Current value.",
+  "props.min": "Minimum value.",
+  "props.max": "Maximum value.",
+  "props.step": "Step size.",
+  "props.disabled": "Whether disabled.",
+  "props.showValue": "Whether to show current value.",
+  "props.id": "Native id.",
+  "events.update:modelValue": "Emitted when value changes.",
+  "events.change": "Emitted after value changes.",
+  "examples.BasicDemo": "Basic usage"
+}
