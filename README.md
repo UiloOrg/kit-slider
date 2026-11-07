@@ -6,7 +6,6 @@
 
 - 分类：表单
 - 起始版本：0.1.0
-- 文档：[slider](../../../docs/components/slider.md)
 
 ## 安装
 
@@ -40,22 +39,22 @@ const value = ref(40);
 
 ### 属性
 
-| 属性          | 类型      | 默认值  | 说明             |
-| ------------- | --------- | ------- | ---------------- |
-| `modelValue?` | `number`  | `—`     | 当前值。         |
-| `min?`        | `number`  | `0`     | 最小值。         |
-| `max?`        | `number`  | `100`   | 最大值。         |
-| `step?`       | `number`  | `1`     | 步长。           |
-| `disabled?`   | `boolean` | `false` | 是否禁用。       |
-| `showValue?`  | `boolean` | `true`  | 是否显示当前值。 |
-| `id?`         | `string`  | `—`     | 原生 id。        |
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue?` | `number` | `—` | 当前值。 |
+| `min?` | `number` | `0` | 最小值。 |
+| `max?` | `number` | `100` | 最大值。 |
+| `step?` | `number` | `1` | 步长。 |
+| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| `showValue?` | `boolean` | `true` | 是否显示当前值。 |
+| `id?` | `string` | `—` | 原生 id。 |
 
 ### 事件
 
-| 事件                | 参数              | 说明           |
-| ------------------- | ----------------- | -------------- |
-| `update:modelValue` | `[value: number]` | 值变化。       |
-| `change`            | `[value: number]` | 值变化后触发。 |
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| `update:modelValue` | `[value: number]` | 值变化。 |
+| `change` | `[value: number]` | 值变化后触发。 |
 
 ## 示例
 
