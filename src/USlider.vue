@@ -60,11 +60,14 @@ const onInput = (event: Event): void => {
   height: 4px;
   appearance: none;
   border-radius: var(--uilo-radius-full);
-  background: linear-gradient(
+
+  --u-slider-progress: linear-gradient(
     to right,
     var(--uilo-color-action-primary) var(--u-slider-percent),
     var(--uilo-color-bg-accent) var(--u-slider-percent)
   );
+
+  background-image: var(--u-slider-progress);
   cursor: pointer;
 }
 

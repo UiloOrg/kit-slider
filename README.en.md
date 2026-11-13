@@ -39,22 +39,22 @@ const value = ref(40);
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `modelValue?` | `number` | `—` | Current value. |
-| `min?` | `number` | `0` | Minimum value. |
-| `max?` | `number` | `100` | Maximum value. |
-| `step?` | `number` | `1` | Step size. |
-| `disabled?` | `boolean` | `false` | Whether disabled. |
-| `showValue?` | `boolean` | `true` | Whether to show current value. |
-| `id?` | `string` | `—` | Native id. |
+| Prop          | Type      | Default | Description                    |
+| ------------- | --------- | ------- | ------------------------------ |
+| `modelValue?` | `number`  | `—`     | Current value.                 |
+| `min?`        | `number`  | `0`     | Minimum value.                 |
+| `max?`        | `number`  | `100`   | Maximum value.                 |
+| `step?`       | `number`  | `1`     | Step size.                     |
+| `disabled?`   | `boolean` | `false` | Whether disabled.              |
+| `showValue?`  | `boolean` | `true`  | Whether to show current value. |
+| `id?`         | `string`  | `—`     | Native id.                     |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
-| `update:modelValue` | `[value: number]` | Emitted when value changes. |
-| `change` | `[value: number]` | Emitted after value changes. |
+| Event               | Payload           | Description                  |
+| ------------------- | ----------------- | ---------------------------- |
+| `update:modelValue` | `[value: number]` | Emitted when value changes.  |
+| `change`            | `[value: number]` | Emitted after value changes. |
 
 ## Examples
 
