@@ -59,3 +59,4 @@ const value = ref(40);
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo

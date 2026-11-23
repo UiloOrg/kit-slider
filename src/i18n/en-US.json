@@ -10,5 +10,6 @@
   "props.id": "Native id.",
   "events.update:modelValue": "Emitted when value changes.",
   "events.change": "Emitted after value changes.",
-  "examples.BasicDemo": "Basic usage"
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Disabled state"
 }

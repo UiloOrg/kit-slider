@@ -59,3 +59,4 @@ const value = ref(40);
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Range and disabled
