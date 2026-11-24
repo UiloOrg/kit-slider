@@ -1,22 +1,19 @@
 # USlider Slider
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-slider/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Select a value along a continuous range.
 
 - Category：Form
 - Since：0.1.0
+- Repository：[UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-slider
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-slider/style.css';
 ```
 
 ## Usage
@@ -34,6 +31,11 @@ const value = ref(40);
   <USlider v-model="value" />
 </template>
 ```
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Disabled state
 
 ## API
 
@@ -55,8 +57,3 @@ const value = ref(40);
 | ------------------- | ----------------- | ---------------------------- |
 | `update:modelValue` | `[value: number]` | Emitted when value changes.  |
 | `change`            | `[value: number]` | Emitted after value changes. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Range and disabled

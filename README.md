@@ -1,22 +1,19 @@
 # USlider 滑块
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-slider/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 在连续区间内选择数值。
 
 - 分类：表单
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-slider
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-slider/style.css';
 ```
 
 ## 使用
@@ -34,6 +31,11 @@ const value = ref(40);
   <USlider v-model="value" />
 </template>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：禁用状态
 
 ## API
 
@@ -55,8 +57,3 @@ const value = ref(40);
 | ------------------- | ----------------- | -------------- |
 | `update:modelValue` | `[value: number]` | 值变化。       |
 | `change`            | `[value: number]` | 值变化后触发。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：FeaturesDemo
