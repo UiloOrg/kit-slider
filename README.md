@@ -1,22 +1,22 @@
-# USlider 滑块
+# USlider Slider
 
-简体中文 | [English](https://github.com/UiloOrg/kit-slider/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-slider/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-在连续区间内选择数值。
+Select a value along a continuous range.
 
-- 分类：表单
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
+- Category：Form
+- Since：0.1.0
+- Repository：[UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-slider
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -32,28 +32,28 @@ const value = ref(40);
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：禁用状态
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Disabled state
 
 ## API
 
-### 属性
+### Props
 
-| 属性          | 类型      | 默认值  | 说明             |
-| ------------- | --------- | ------- | ---------------- |
-| `modelValue?` | `number`  | `—`     | 当前值。         |
-| `min?`        | `number`  | `0`     | 最小值。         |
-| `max?`        | `number`  | `100`   | 最大值。         |
-| `step?`       | `number`  | `1`     | 步长。           |
-| `disabled?`   | `boolean` | `false` | 是否禁用。       |
-| `showValue?`  | `boolean` | `true`  | 是否显示当前值。 |
-| `id?`         | `string`  | `—`     | 原生 id。        |
+| Prop          | Type      | Default | Description                    |
+| ------------- | --------- | ------- | ------------------------------ |
+| `modelValue?` | `number`  | `—`     | Current value.                 |
+| `min?`        | `number`  | `0`     | Minimum value.                 |
+| `max?`        | `number`  | `100`   | Maximum value.                 |
+| `step?`       | `number`  | `1`     | Step size.                     |
+| `disabled?`   | `boolean` | `false` | Whether disabled.              |
+| `showValue?`  | `boolean` | `true`  | Whether to show current value. |
+| `id?`         | `string`  | `—`     | Native id.                     |
 
-### 事件
+### Events
 
-| 事件                | 参数              | 说明           |
-| ------------------- | ----------------- | -------------- |
-| `update:modelValue` | `[value: number]` | 值变化。       |
-| `change`            | `[value: number]` | 值变化后触发。 |
+| Event               | Payload           | Description                  |
+| ------------------- | ----------------- | ---------------------------- |
+| `update:modelValue` | `[value: number]` | Emitted when value changes.  |
+| `change`            | `[value: number]` | Emitted after value changes. |
