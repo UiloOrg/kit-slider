@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-slider",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue 滑块组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -79,5 +79,9 @@
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "USlider",
+    "since": "0.1.0"
   }
 }
