@@ -1,5 +1,8 @@
 {
   "meta.title": "滑块",
-  "meta.description": "在连续区间内选择数值。",
-  "examples.FeaturesDemo": "禁用状态"
+  "meta.description": "在连续或离散区间内选择数值，支持双滑块范围、格式化、尺寸与可访问性属性。",
+  "examples.BasicDemo": "基础用法",
+  "examples.FeaturesDemo": "步长、尺寸与状态",
+  "examples.RangeDemo": "范围选择",
+  "examples.AccessibilityDemo": "可访问性"
 }

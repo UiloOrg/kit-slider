@@ -7,5 +7,5 @@ const value = ref(40);
 </script>
 
 <template>
-  <USlider v-model="value" />
+  <USlider id="volume" v-model="value" name="volume" aria-label="音量" />
 </template>
