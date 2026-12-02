@@ -235,7 +235,7 @@ const warmth = ref(50);
 
 | 属性               | 类型                        | 默认值  | 说明                                         |
 | ------------------ | --------------------------- | ------- | -------------------------------------------- |
-| `modelValue?`      | `SliderValue`               | `—`     | 当前值；范围模式为 [起始, 结束]。            |
+| `modelValue?`      | `SliderValue`               | `0`     | 当前值；范围模式为 [起始, 结束]。            |
 | `range?`           | `boolean`                   | `false` | 是否启用双滑块范围选择；传入数组时自动启用。 |
 | `min?`             | `number`                    | `0`     | 最小值。                                     |
 | `max?`             | `number`                    | `100`   | 最大值。                                     |
@@ -245,14 +245,14 @@ const warmth = ref(50);
 | `size?`            | `'sm' \| 'md' \| 'lg'`      | `'md'`  | 尺寸。                                       |
 | `formatValue?`     | `(value: number) => string` | `—`     | 值的显示与 aria-valuetext 格式化函数。       |
 | `id?`              | `string`                    | `—`     | 原生 id。                                    |
-| `name?`            | `string`                    | `—`     | 表单字段名。                                 |
-| `ariaLabel?`       | `string`                    | `—`     | 无可见标签时的可访问名称。                   |
-| `ariaLabelledby?`  | `string`                    | `—`     | 关联可见标签的 id。                          |
-| `ariaDescribedby?` | `string`                    | `—`     | 关联提示文本的 id。                          |
+| `name?`            | `string`                    | `''`    | 表单字段名。                                 |
+| `ariaLabel?`       | `string`                    | `''`    | 无可见标签时的可访问名称。                   |
+| `ariaLabelledby?`  | `string`                    | `''`    | 关联可见标签的 id。                          |
+| `ariaDescribedby?` | `string`                    | `''`    | 关联提示文本的 id。                          |
 | `required?`        | `boolean`                   | `false` | 是否必填（ARIA）。                           |
 | `invalid?`         | `boolean`                   | `false` | 错误态。                                     |
-| `rangeStartLabel?` | `string`                    | `—`     | 范围模式下滑块起点的可访问名称。             |
-| `rangeEndLabel?`   | `string`                    | `—`     | 范围模式下滑块终点的可访问名称。             |
+| `rangeStartLabel?` | `string`                    | `''`    | 范围模式下滑块起点的可访问名称。             |
+| `rangeEndLabel?`   | `string`                    | `''`    | 范围模式下滑块终点的可访问名称。             |
 
 ### 事件
 

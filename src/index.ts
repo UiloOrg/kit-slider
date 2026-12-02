@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as USlider } from './USlider.vue';
 export type {
   Props as SliderProps,

@@ -237,7 +237,7 @@ const warmth = ref(50);
 
 | Prop               | Type                        | Default | Description                                                                          |
 | ------------------ | --------------------------- | ------- | ------------------------------------------------------------------------------------ |
-| `modelValue?`      | `SliderValue`               | `—`     | Current value; [start, end] in range mode.                                           |
+| `modelValue?`      | `SliderValue`               | `0`     | Current value; [start, end] in range mode.                                           |
 | `range?`           | `boolean`                   | `false` | Enable dual-thumb range selection; enabled automatically when the model is an array. |
 | `min?`             | `number`                    | `0`     | Minimum value.                                                                       |
 | `max?`             | `number`                    | `100`   | Maximum value.                                                                       |
@@ -247,14 +247,14 @@ const warmth = ref(50);
 | `size?`            | `'sm' \| 'md' \| 'lg'`      | `'md'`  | Size.                                                                                |
 | `formatValue?`     | `(value: number) => string` | `—`     | Format the visible value and aria-valuetext.                                         |
 | `id?`              | `string`                    | `—`     | Native id.                                                                           |
-| `name?`            | `string`                    | `—`     | Form field name.                                                                     |
-| `ariaLabel?`       | `string`                    | `—`     | Accessible name when no visible label is available.                                  |
-| `ariaLabelledby?`  | `string`                    | `—`     | Id of the visible label.                                                             |
-| `ariaDescribedby?` | `string`                    | `—`     | Id of the hint text.                                                                 |
+| `name?`            | `string`                    | `''`    | Form field name.                                                                     |
+| `ariaLabel?`       | `string`                    | `''`    | Accessible name when no visible label is available.                                  |
+| `ariaLabelledby?`  | `string`                    | `''`    | Id of the visible label.                                                             |
+| `ariaDescribedby?` | `string`                    | `''`    | Id of the hint text.                                                                 |
 | `required?`        | `boolean`                   | `false` | Whether required (ARIA).                                                             |
 | `invalid?`         | `boolean`                   | `false` | Invalid state.                                                                       |
-| `rangeStartLabel?` | `string`                    | `—`     | Accessible name of the range start thumb.                                            |
-| `rangeEndLabel?`   | `string`                    | `—`     | Accessible name of the range end thumb.                                              |
+| `rangeStartLabel?` | `string`                    | `''`    | Accessible name of the range start thumb.                                            |
+| `rangeEndLabel?`   | `string`                    | `''`    | Accessible name of the range end thumb.                                              |
 
 ### Events
 

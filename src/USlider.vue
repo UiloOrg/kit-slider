@@ -119,9 +119,10 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps, useComponentSize } from '@uilo/kit-config';
 import { computed, ref } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: 0,
   range: false,
   min: 0,
@@ -142,7 +143,8 @@ const props = withDefaults(defineProps<Props>(), {
   rangeEndLabel: '',
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('USlider', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'USlider');
 const root = ref<HTMLElement>();
 const isRange = computed(() => props.range || Array.isArray(props.modelValue));
 
@@ -240,7 +242,7 @@ defineExpose({ root, focus, blur });
     ref="root"
     class="u-slider"
     :class="[
-      `u-slider--${size}`,
+      `u-slider--${resolvedSize}`,
       { 'is-disabled': disabled, 'is-invalid': invalid, 'is-range': isRange },
     ]"
   >
