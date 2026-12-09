@@ -209,22 +209,51 @@ const roundStep = (value: number): number => {
   return Number(stepped.toFixed(10));
 };
 
-const onTrackPointerDown = (event: PointerEvent): void => {
-  if (props.disabled) return;
-  const target = event.target as HTMLElement | null;
-  if (target?.closest('.u-slider__input')) return;
+const dragging = ref(false);
+const activeRangeThumb = ref<'low' | 'high' | null>(null);
+
+const valueFromPointer = (event: PointerEvent): number => {
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
   const ratio = rect.width ? (event.clientX - rect.left) / rect.width : 0;
-  const next = roundStep(props.min + Math.min(1, Math.max(0, ratio)) * (props.max - props.min));
+  return roundStep(props.min + Math.min(1, Math.max(0, ratio)) * (props.max - props.min));
+};
+
+const updateFromPointer = (event: PointerEvent): void => {
+  const next = valueFromPointer(event);
   if (!isRange.value) {
     emitValue(clamp(next));
     return;
   }
-  if (Math.abs(next - lowValue.value) <= Math.abs(next - highValue.value)) {
+  if (!activeRangeThumb.value) {
+    activeRangeThumb.value =
+      Math.abs(next - lowValue.value) <= Math.abs(next - highValue.value) ? 'low' : 'high';
+  }
+  if (activeRangeThumb.value === 'low') {
     emitValue([Math.min(next, highValue.value), highValue.value]);
   } else {
     emitValue([lowValue.value, Math.max(next, lowValue.value)]);
   }
+};
+
+const onTrackPointerDown = (event: PointerEvent): void => {
+  if (props.disabled) return;
+  const target = event.target as HTMLElement | null;
+  if (target?.closest('.u-slider__input')) return;
+  dragging.value = true;
+  activeRangeThumb.value = null;
+  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+  updateFromPointer(event);
+};
+
+const onTrackPointerMove = (event: PointerEvent): void => {
+  if (!dragging.value || props.disabled) return;
+  updateFromPointer(event);
+};
+
+const onTrackPointerUp = (event: PointerEvent): void => {
+  dragging.value = false;
+  activeRangeThumb.value = null;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
 };
 
 const focus = (): void => {
@@ -246,7 +275,13 @@ defineExpose({ root, focus, blur });
       { 'is-disabled': disabled, 'is-invalid': invalid, 'is-range': isRange },
     ]"
   >
-    <div class="u-slider__track" @pointerdown="onTrackPointerDown">
+    <div
+      class="u-slider__track"
+      @pointerdown="onTrackPointerDown"
+      @pointermove="onTrackPointerMove"
+      @pointerup="onTrackPointerUp"
+      @pointercancel="onTrackPointerUp"
+    >
       <span class="u-slider__rail" aria-hidden="true" />
       <span class="u-slider__fill" :style="fillStyle" aria-hidden="true" />
       <input
@@ -448,12 +483,14 @@ defineExpose({ root, focus, blur });
   height: var(--uilo-size-20);
 }
 
-.u-slider__input:hover::-webkit-slider-thumb {
-  border-color: var(--uilo-color-action-primary-hover);
-}
+@media (hover: hover) and (pointer: fine) {
+  .u-slider__input:hover::-webkit-slider-thumb {
+    border-color: var(--uilo-color-action-primary-hover);
+  }
 
-.u-slider__input:hover::-moz-range-thumb {
-  border-color: var(--uilo-color-action-primary-hover);
+  .u-slider__input:hover::-moz-range-thumb {
+    border-color: var(--uilo-color-action-primary-hover);
+  }
 }
 
 .u-slider__input:active::-webkit-slider-thumb {
@@ -462,16 +499,6 @@ defineExpose({ root, focus, blur });
 
 .u-slider__input:active::-moz-range-thumb {
   cursor: grabbing;
-}
-
-.u-slider__input:focus-visible::-webkit-slider-thumb {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
-.u-slider__input:focus-visible::-moz-range-thumb {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-slider:where(.is-invalid) .u-slider__input::-webkit-slider-thumb {
@@ -492,6 +519,29 @@ defineExpose({ root, focus, blur });
 
 .u-slider:where(.is-disabled) .u-slider__input::-moz-range-thumb {
   cursor: not-allowed;
+}
+
+@media (pointer: coarse), (width <= 640px) {
+  .u-slider__track,
+  .u-slider--sm .u-slider__track,
+  .u-slider--lg .u-slider__track {
+    height: var(--uilo-control-height-touch-min);
+  }
+
+  .u-slider__input::-webkit-slider-thumb,
+  .u-slider--sm .u-slider__input::-webkit-slider-thumb,
+  .u-slider--lg .u-slider__input::-webkit-slider-thumb {
+    width: var(--uilo-size-24);
+    height: var(--uilo-size-24);
+    margin-top: calc((var(--uilo-control-height-touch-min) - var(--uilo-size-24)) / 2);
+  }
+
+  .u-slider__input::-moz-range-thumb,
+  .u-slider--sm .u-slider__input::-moz-range-thumb,
+  .u-slider--lg .u-slider__input::-moz-range-thumb {
+    width: var(--uilo-size-24);
+    height: var(--uilo-size-24);
+  }
 }
 
 .u-slider__value {
