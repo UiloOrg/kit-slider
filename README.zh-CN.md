@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
-- 文档：[uilo.dev/zh-CN/components/slider](https://uilo.dev/zh-CN/components/slider)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/slider](https://uiloorg.github.io/kit/zh-CN/components/slider)
 
 ## 安装
 
