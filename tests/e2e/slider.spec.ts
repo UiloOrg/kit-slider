@@ -63,3 +63,54 @@ test('slider：键盘、范围、尺寸与可访问性', async ({ page }, testIn
 
   expect(errors).toEqual([]);
 });
+
+test('slider：范围终点输入、轨道拖拽与 focus/blur 暴露', async ({ page }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#app > *')).not.toHaveCount(0);
+
+  const rangeDemo = page.locator('#range');
+  const start = rangeDemo.locator('#price-start');
+  const end = rangeDemo.locator('#price-end');
+  await end.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(end).toHaveValue('70');
+  await expect(rangeDemo.locator('.u-slider:has(#price-start) .u-slider__value')).toHaveText(
+    '¥25 – ¥70',
+  );
+  const rangeTrack = rangeDemo.locator('.u-slider:has(#price-start) .u-slider__track');
+  const rangeBox = await rangeTrack.boundingBox();
+  if (!rangeBox) throw new Error('missing range track');
+  await rangeTrack.click({ position: { x: rangeBox.width * 0.95, y: rangeBox.height / 2 } });
+  await expect(start).toHaveValue('25');
+  await expect(end).toHaveValue('95');
+  await captureStep(page, testInfo, '06-range-high', { selector: '#range' });
+
+  const volume = page.locator('#volume');
+  const singleTrack = page.locator('#app .u-slider:has(#volume) .u-slider__track');
+  const singleBox = await singleTrack.boundingBox();
+  if (!singleBox) throw new Error('missing single track');
+  const y = singleBox.y + singleBox.height / 2;
+  await page.mouse.move(singleBox.x + singleBox.width * 0.2, y);
+  await page.mouse.down();
+  await page.mouse.move(singleBox.x + singleBox.width * 0.6, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(volume).not.toHaveValue('40');
+  const draggedValue = await volume.inputValue();
+  expect(Number(draggedValue)).toBeGreaterThan(40);
+  await expect(page.locator('#app .u-slider:has(#volume) .u-slider__value')).toHaveText(
+    draggedValue,
+  );
+  await captureStep(page, testInfo, '07-pointer-drag', { selector: '#app' });
+
+  const coverage = page.locator('#coverage');
+  const coverageInput = coverage.locator('#coverage-slider');
+  await coverage.locator('#slider-focus').click();
+  await expect(coverageInput).toBeFocused();
+  await coverage.locator('#slider-blur').click();
+  await expect(coverageInput).not.toBeFocused();
+  await captureStep(page, testInfo, '08-focus-expose', { selector: '#coverage' });
+
+  expect(errors).toEqual([]);
+});
