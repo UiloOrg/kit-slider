@@ -85,21 +85,5 @@
     "@uilo/kit-config": "^0.1.4",
     "@uilo/kit-style": "^0.1.2",
     "@uilo/kit-tokens": "^0.1.4"
-  },
-  "uilo": {
-    "name": "USlider",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "FeaturesDemo",
-      "RangeDemo",
-      "AccessibilityDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
