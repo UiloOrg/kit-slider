@@ -1,7 +1,24 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { USlider } from '../src';
+
+const mockTrackRect = (element: Element, width: number): void => {
+  vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({
+    x: 0,
+    y: 0,
+    left: 0,
+    top: 0,
+    right: width,
+    bottom: 32,
+    width,
+    height: 32,
+    toJSON: () => ({}),
+  } as DOMRect);
+};
+
+const pointer = (type: string, clientX: number): PointerEvent =>
+  new PointerEvent(type, { bubbles: true, clientX, pointerId: 1 });
 
 describe('USlider', () => {
   it('显示当前值', () => {
@@ -86,5 +103,81 @@ describe('USlider range and accessibility', () => {
     vm.blur();
     expect(document.activeElement).not.toBe(input);
     wrapper.unmount();
+  });
+});
+
+describe('USlider pointer interaction', () => {
+  it('单值轨道按下、拖动与抬起按步长提交', () => {
+    const wrapper = mount(USlider, { props: { modelValue: 0, step: 10 } });
+    const track = wrapper.find('.u-slider__track').element as HTMLElement;
+    mockTrackRect(track, 200);
+    const setCapture = vi.spyOn(track, 'setPointerCapture').mockImplementation(() => undefined);
+    const releaseCapture = vi
+      .spyOn(track, 'releasePointerCapture')
+      .mockImplementation(() => undefined);
+
+    track.dispatchEvent(pointer('pointerdown', 100));
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([50]);
+    expect(setCapture).toHaveBeenCalledWith(1);
+
+    track.dispatchEvent(pointer('pointermove', 150));
+    expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([80]);
+
+    track.dispatchEvent(pointer('pointermove', 250));
+    expect(wrapper.emitted('update:modelValue')?.[2]).toEqual([100]);
+
+    track.dispatchEvent(pointer('pointerup', 250));
+    expect(releaseCapture).toHaveBeenCalledWith(1);
+
+    track.dispatchEvent(pointer('pointermove', 20));
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(3);
+  });
+
+  it('忽略内部输入与禁用态，并在零宽度和无效步长下回退', () => {
+    const child = mount(USlider, { props: { modelValue: 20 } });
+    const input = child.find('.u-slider__input').element as HTMLElement;
+    input.dispatchEvent(pointer('pointerdown', 100));
+    expect(child.emitted('update:modelValue')).toBeUndefined();
+
+    const disabled = mount(USlider, { props: { modelValue: 20, disabled: true } });
+    const disabledTrack = disabled.find('.u-slider__track').element as HTMLElement;
+    mockTrackRect(disabledTrack, 200);
+    disabledTrack.dispatchEvent(pointer('pointerdown', 100));
+    disabledTrack.dispatchEvent(pointer('pointermove', 120));
+    expect(disabled.emitted('update:modelValue')).toBeUndefined();
+
+    const zero = mount(USlider, {
+      props: { modelValue: 40, min: 20, max: 60, step: 0 },
+    });
+    const zeroTrack = zero.find('.u-slider__track').element as HTMLElement;
+    mockTrackRect(zeroTrack, 0);
+    vi.spyOn(zeroTrack, 'setPointerCapture').mockImplementation(() => undefined);
+    zeroTrack.dispatchEvent(pointer('pointerdown', 100));
+    expect(zero.emitted('update:modelValue')?.[0]).toEqual([20]);
+  });
+
+  it('范围模式按距离选择起点或终点并保持顺序', () => {
+    const wrapper = mount(USlider, { props: { modelValue: [20, 80], step: 5 } });
+    const track = wrapper.find('.u-slider__track').element as HTMLElement;
+    mockTrackRect(track, 100);
+    vi.spyOn(track, 'setPointerCapture').mockImplementation(() => undefined);
+    vi.spyOn(track, 'releasePointerCapture').mockImplementation(() => undefined);
+
+    track.dispatchEvent(pointer('pointerdown', 10));
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[10, 80]]);
+
+    track.dispatchEvent(pointer('pointermove', 90));
+    expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([[80, 80]]);
+
+    track.dispatchEvent(pointer('pointerup', 90));
+
+    track.dispatchEvent(pointer('pointerdown', 95));
+    expect(wrapper.emitted('update:modelValue')?.[2]).toEqual([[20, 95]]);
+
+    track.dispatchEvent(pointer('pointermove', 5));
+    expect(wrapper.emitted('update:modelValue')?.[3]).toEqual([[20, 20]]);
+
+    track.dispatchEvent(pointer('pointercancel', 5));
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([[20, 20]]);
   });
 });
