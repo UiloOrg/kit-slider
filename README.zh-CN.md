@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-slider/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 在连续或离散区间内选择数值，支持双滑块范围、格式化、尺寸与可访问性属性。
 
 - 分类：表单
