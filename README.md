@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-slider/blob/main/README.
 Select a value along a continuous or discrete range with dual-thumb range selection, formatting, sizes and accessibility attributes.
 
 - Category: Form
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-slider](https://github.com/UiloOrg/kit-slider)
 - Documentation: [uiloorg.github.io/kit/components/slider](https://uiloorg.github.io/kit/components/slider)
 
