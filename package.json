@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-slider",
   "version": "1.0.0",
-  "description": "Uilo base-vue 滑块组件",
+  "description": "Slider component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
